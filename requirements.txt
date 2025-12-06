@@ -1,0 +1,18 @@
+# Iron Man Hologram Interface - Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# Computer Vision
+opencv-python>=4.5.0
+
+# Hand Tracking (Primary - MediaPipe)
+mediapipe>=0.10.0
+
+# WebSocket Communication
+websockets>=11.0
+
+# Numerical Operations
+numpy>=1.20.0
+
+# YOLO Support (Optional - for alternative hand detection)
+# Uncomment if you want to use YOLO instead of MediaPipe
+# ultralytics>=8.0.0

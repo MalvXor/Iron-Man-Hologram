@@ -1,0 +1,571 @@
+/**
+ * Iron Man Hologram Interface - Styles
+ * Dark futuristic theme inspired by Iron Man's JARVIS interface
+ */
+
+/* ============================================
+   CSS VARIABLES & BASE RESET
+   ============================================ */
+:root {
+    /* Primary Colors */
+    --primary-blue: #00d4ff;
+    --primary-blue-dark: #0099cc;
+    --primary-blue-glow: rgba(0, 212, 255, 0.5);
+
+    /* Accent Colors */
+    --accent-orange: #ff6600;
+    --accent-gold: #ffd700;
+    --accent-red: #ff3333;
+    --accent-green: #00ff88;
+
+    /* Background Colors */
+    --bg-dark: #0a0a1a;
+    --bg-darker: #050510;
+    --bg-panel: rgba(10, 20, 40, 0.85);
+    --bg-panel-border: rgba(0, 212, 255, 0.3);
+
+    /* Text Colors */
+    --text-primary: #ffffff;
+    --text-secondary: #88ccff;
+    --text-dim: #446688;
+
+    /* Fonts */
+    --font-main: 'Rajdhani', 'Share Tech Mono', 'Roboto Mono', monospace;
+    --font-numbers: 'Orbitron', 'Share Tech Mono', monospace;
+
+    /* Sizing */
+    --hud-padding: 20px;
+    --border-radius: 4px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;500;700&family=Share+Tech+Mono&display=swap');
+
+/* ============================================
+   3D SCENE CONTAINER
+   ============================================ */
+#scene-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* ============================================
+   HUD OVERLAY
+   ============================================ */
+#hud {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+    padding: var(--hud-padding);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+#hud>* {
+    pointer-events: auto;
+}
+
+/* ============================================
+   TOP STATUS BAR
+   ============================================ */
+.hud-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.hud-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    animation: titleGlow 2s ease-in-out infinite;
+}
+
+.hud-title h1 {
+    font-family: var(--font-numbers);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    text-shadow: 0 0 20px var(--primary-blue-glow);
+    letter-spacing: 4px;
+}
+
+.arc-reactor {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--primary-blue) 0%, transparent 70%);
+    box-shadow: 0 0 15px var(--primary-blue), inset 0 0 10px var(--primary-blue);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 15px var(--primary-blue), inset 0 0 10px var(--primary-blue);
+    }
+
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 25px var(--primary-blue), inset 0 0 15px var(--primary-blue);
+    }
+}
+
+.hud-status {
+    display: flex;
+    gap: 30px;
+    background: var(--bg-panel);
+    border: 1px solid var(--bg-panel-border);
+    border-radius: var(--border-radius);
+    padding: 8px 20px;
+}
+
+.status-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.status-item .label {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+}
+
+.status-item .value {
+    font-family: var(--font-numbers);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.status-item .value.connected {
+    color: var(--accent-green);
+    text-shadow: 0 0 10px var(--accent-green);
+}
+
+.status-item .value.disconnected {
+    color: var(--accent-red);
+    text-shadow: 0 0 10px var(--accent-red);
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* ============================================
+   HAND INDICATORS
+   ============================================ */
+.hand-indicators {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 var(--hud-padding);
+    pointer-events: none;
+}
+
+.hand-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 15px;
+    background: var(--bg-panel);
+    border: 2px solid var(--text-dim);
+    border-radius: var(--border-radius);
+    transition: all 0.3s ease;
+    opacity: 0.5;
+}
+
+.hand-indicator.detected {
+    opacity: 1;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 20px var(--primary-blue-glow);
+}
+
+.hand-indicator.grabbing {
+    border-color: var(--accent-orange);
+    box-shadow: 0 0 25px rgba(255, 102, 0, 0.5);
+    animation: grabPulse 0.5s ease-in-out infinite;
+}
+
+@keyframes grabPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.hand-icon {
+    font-size: 2rem;
+    filter: grayscale(100%);
+    transition: filter 0.3s ease;
+}
+
+.hand-indicator.detected .hand-icon {
+    filter: grayscale(0%);
+}
+
+.hand-indicator.left .hand-icon {
+    transform: scaleX(-1);
+}
+
+.hand-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+}
+
+.hand-status {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+}
+
+.hand-indicator.detected .hand-status {
+    color: var(--accent-green);
+}
+
+.hand-indicator.grabbing .hand-status {
+    color: var(--accent-orange);
+}
+
+/* ============================================
+   GESTURE PANEL
+   ============================================ */
+.gesture-panel {
+    position: absolute;
+    bottom: 80px;
+    left: var(--hud-padding);
+    background: var(--bg-panel);
+    border: 1px solid var(--bg-panel-border);
+    border-radius: var(--border-radius);
+    padding: 15px;
+    min-width: 200px;
+}
+
+.gesture-panel h3 {
+    font-size: 0.75rem;
+    color: var(--primary-blue);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--bg-panel-border);
+}
+
+.gesture-data {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.data-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.data-label {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+}
+
+.data-value {
+    font-family: var(--font-numbers);
+    font-size: 0.85rem;
+    color: var(--primary-blue);
+    text-shadow: 0 0 5px var(--primary-blue-glow);
+}
+
+/* ============================================
+   INSTRUCTIONS PANEL
+   ============================================ */
+.instructions {
+    position: absolute;
+    bottom: 80px;
+    right: var(--hud-padding);
+    background: var(--bg-panel);
+    border: 1px solid var(--bg-panel-border);
+    border-radius: var(--border-radius);
+    padding: 15px;
+    max-width: 250px;
+}
+
+.instructions h3 {
+    font-size: 0.75rem;
+    color: var(--primary-blue);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--bg-panel-border);
+}
+
+.instructions ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.instructions li {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+}
+
+.instructions .key {
+    background: var(--bg-darker);
+    color: var(--primary-blue);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* ============================================
+   MODE TOGGLE BUTTONS
+   ============================================ */
+.mode-toggle {
+    position: absolute;
+    bottom: var(--hud-padding);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.hud-button {
+    font-family: var(--font-main);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--primary-blue);
+    background: var(--bg-panel);
+    border: 1px solid var(--primary-blue);
+    border-radius: var(--border-radius);
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.hud-button:hover {
+    background: var(--primary-blue);
+    color: var(--bg-dark);
+    box-shadow: 0 0 20px var(--primary-blue-glow);
+}
+
+.hud-button:active {
+    transform: scale(0.95);
+}
+
+/* ============================================
+   LOADING OVERLAY
+   ============================================ */
+#loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-darker);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    transition: opacity 0.5s ease;
+}
+
+.loading-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 3px solid var(--bg-panel-border);
+    border-top-color: var(--primary-blue);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-content p {
+    font-family: var(--font-numbers);
+    font-size: 1.2rem;
+    color: var(--primary-blue);
+    letter-spacing: 3px;
+    animation: loadingPulse 1.5s ease-in-out infinite;
+}
+
+.loading-content .loading-hint {
+    font-family: var(--font-main);
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+}
+
+@keyframes loadingPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* ============================================
+   NIGHT MODE
+   ============================================ */
+body.night-mode {
+    --bg-dark: #000000;
+    --bg-darker: #000000;
+    --bg-panel: rgba(0, 0, 0, 0.9);
+    --primary-blue: #0088aa;
+    --primary-blue-glow: rgba(0, 136, 170, 0.3);
+}
+
+body.night-mode .hud-title h1 {
+    opacity: 0.6;
+}
+
+body.night-mode .hand-indicator {
+    opacity: 0.3;
+}
+
+body.night-mode .hand-indicator.detected {
+    opacity: 0.8;
+}
+
+body.night-mode .gesture-panel,
+body.night-mode .instructions {
+    opacity: 0.6;
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================ */
+@media (max-width: 768px) {
+    .hud-title h1 {
+        font-size: 1rem;
+        letter-spacing: 2px;
+    }
+
+    .hand-indicators {
+        padding: 0 10px;
+    }
+
+    .hand-indicator {
+        padding: 10px;
+    }
+
+    .hand-icon {
+        font-size: 1.5rem;
+    }
+
+    .gesture-panel,
+    .instructions {
+        display: none;
+    }
+
+    .mode-toggle {
+        bottom: 10px;
+    }
+
+    .hud-button {
+        padding: 8px 15px;
+        font-size: 0.7rem;
+    }
+}
+
+/* ============================================
+   SCANLINE EFFECT (Optional Enhancement)
+   ============================================ */
+#hud::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(0deg,
+            rgba(0, 0, 0, 0.1) 0px,
+            rgba(0, 0, 0, 0.1) 1px,
+            transparent 1px,
+            transparent 2px);
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.3;
+}

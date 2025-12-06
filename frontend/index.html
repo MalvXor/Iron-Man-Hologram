@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Iron Man Hologram Interface - Control 3D objects with your hands">
+    <title>Iron Man Hologram Interface</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Main 3D Canvas Container -->
+    <div id="scene-container"></div>
+
+    <!-- HUD Overlay -->
+    <div id="hud">
+        <!-- Top Status Bar -->
+        <div class="hud-top">
+            <div class="hud-title">
+                <span class="arc-reactor"></span>
+                <h1>JARVIS HOLOGRAM INTERFACE</h1>
+                <span class="arc-reactor"></span>
+            </div>
+            <div class="hud-status">
+                <div class="status-item">
+                    <span class="label">CONNECTION</span>
+                    <span id="connection-status" class="value disconnected">OFFLINE</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">FPS</span>
+                    <span id="fps-display" class="value">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hand Detection Indicators -->
+        <div class="hand-indicators">
+            <div id="left-hand-indicator" class="hand-indicator left">
+                <div class="hand-icon">🖐️</div>
+                <div class="hand-label">LEFT</div>
+                <div id="left-hand-status" class="hand-status">NOT DETECTED</div>
+            </div>
+            <div id="right-hand-indicator" class="hand-indicator right">
+                <div class="hand-icon">🖐️</div>
+                <div class="hand-label">RIGHT</div>
+                <div id="right-hand-status" class="hand-status">NOT DETECTED</div>
+            </div>
+        </div>
+
+        <!-- Gesture Information Panel -->
+        <div class="gesture-panel">
+            <h3>GESTURE DATA</h3>
+            <div class="gesture-data">
+                <div class="data-row">
+                    <span class="data-label">ROTATION X</span>
+                    <span id="rotate-x" class="data-value">0.00</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">ROTATION Y</span>
+                    <span id="rotate-y" class="data-value">0.00</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">SCALE</span>
+                    <span id="scale-value" class="data-value">1.00</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">POSITION</span>
+                    <span id="position-value" class="data-value">(0, 0)</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">GRAB MODE</span>
+                    <span id="grab-mode" class="data-value">NONE</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Control Instructions -->
+        <div class="instructions">
+            <h3>CONTROLS</h3>
+            <ul>
+                <li><span class="key">CLOSE FIST</span> Start Manipulation</li>
+                <li><span class="key">ONE HAND</span> Rotate Object</li>
+                <li><span class="key">TWO HANDS</span> Scale (distance)</li>
+                <li><span class="key">BOTH MOVE</span> Move Object</li>
+                <li><span class="key">R KEY</span> Reset Position</li>
+            </ul>
+        </div>
+
+        <!-- Mode Toggle -->
+        <div class="mode-toggle">
+            <button id="night-mode-btn" class="hud-button">🌙 NIGHT MODE</button>
+            <button id="reset-btn" class="hud-button">🔄 RESET</button>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>INITIALIZING JARVIS...</p>
+            <p class="loading-hint">Connect Python server to begin</p>
+        </div>
+    </div>
+
+    <!-- Three.js and Main Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
